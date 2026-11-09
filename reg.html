@@ -219,4 +219,1844 @@ function clearMessage() {
 </html>
 =======
 </html>
->>>>>>> 1ccff7972e9d479faabf2eea8a1b44481ee11ad9
+>>>>>>> 1ccff7972e9d479faabf2eea8a1b44481ee11ad9'
+
+
+
+
+
+
+
+### SET 1 – Docker Basics
+
+### Question A: Pull a base image and list active containers
+
+Aim: To pull an Nginx Docker image and list active containers.
+
+Step 1: Open PowerShell
+
+Check Docker installation:
+
+```powershell
+docker --version
+```
+
+Step 2: Pull Nginx image
+
+```powershell
+docker pull nginx:latest
+```
+
+This downloads the Nginx image from Docker Hub.
+
+Step 3: Display downloaded images
+
+```powershell
+docker images
+```
+
+Step 4: Run an Nginx container
+
+```powershell
+docker run -d --name nginx-container -p 8080:80 nginx
+```
+
+Explanation:
+
+* `-d`: Runs container in background.
+
+* `--name`: Assigns container name.
+
+* `-p 8080:80`: Maps host port 8080 to container port 80.
+
+* `nginx`: Image name.
+
+Step 5: List active containers
+
+```powershell
+docker ps
+```
+
+Step 6: List all containers
+
+```powershell
+docker ps -a
+```
+
+Step 7: Open browser
+
+```text
+http://localhost:8080
+```
+
+![Exploring Microsoft Radius Application Platform - The New Stack](https://images.openai.com/static-rsc-4/hxzfxgMF5iiyNAdC5cz49J_LHxS8615Yd9eknTk_rUKUM68bX_CjIMEB0Hd_qIhwewOhFVmTmxKC4I0vwqJ3UOMnKzyw3rmEGcQPyNJnPDSBFrl7pZrcPqP7g6WpOgiHyd3tWue6tcjzfp1iuX5PWO2soolbuteK7JvaxZmdbu8jynXiflGzNWkHQSFYZyn7?purpose=fullsize)
+
+Step 8: Stop the container
+
+```powershell
+docker stop nginx-container
+```
+
+Step 9: Remove the container
+
+```powershell
+docker rm nginx-container
+```
+
+Result: Nginx image is successfully pulled and the running containers are displayed.
+
+### Question B: Check Docker installation and verify version
+
+Aim: To install Docker Desktop and verify Docker installation.
+
+Step 1: Download Docker Desktop
+
+Open:
+
+[Download Docker Desktop](https://www.docker.com/products/docker-desktop/?utm_source=chatgpt.com)
+
+Step 2: Install Docker Desktop
+
+* Download Docker Desktop for Windows.
+
+* Run the installer.
+
+* Select the WSL 2 backend if prompted.
+
+* Complete installation.
+
+* Restart the computer if required.
+
+Step 3: Start Docker Desktop
+
+Open Docker Desktop and wait until Docker Engine is running.
+
+Step 4: Verify Docker version
+
+```powershell
+docker --version
+```
+
+Step 5: Check Docker information
+
+```powershell
+docker info
+```
+
+Step 6: Verify Docker Compose
+
+```powershell
+docker compose version
+```
+
+Step 7: Test Docker installation
+
+```powershell
+docker run hello-world
+```
+
+Expected output:
+
+```text
+Hello from Docker!
+
+This message shows that your installation
+appears to be working correctly.
+```
+
+Result: Docker Desktop is installed and successfully verified.
+
+### SET 2 – Creating and Running Docker Images
+
+### Question A: Create a simple containerized application using a custom Dockerfile
+
+Aim: To create a simple Nginx web application using a custom Dockerfile.
+
+Step 1: Create a project folder
+
+```powershell
+mkdir nginx-app
+cd nginx-app
+```
+
+Step 2: Create an HTML file
+
+```powershell
+notepad index.html
+```
+
+Write the following code:
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Docker Nginx Application</title>
+</head>
+<body>
+    <h1>Welcome to Docker!</h1>
+    <h2>This is my first Nginx container.</h2>
+    <p>Application is running successfully.</p>
+</body>
+</html>
+```
+
+Save and close the file.
+
+Step 3: Create a Dockerfile
+
+```powershell
+notepad Dockerfile
+```
+
+Write:
+
+```dockerfile
+FROM nginx:latest
+
+COPY index.html /usr/share/nginx/html/index.html
+
+EXPOSE 80
+
+CMD ["nginx", "-g", "daemon off;"]
+```
+
+Explanation:
+
+| Command | Purpose                                   |
+| ------- | ----------------------------------------- |
+| FROM    | Uses Nginx base image                     |
+| COPY    | Copies HTML file into Nginx web directory |
+| EXPOSE  | Specifies port 80                         |
+| CMD     | Starts Nginx server                       |
+
+Step 4: Check files
+
+```powershell
+dir
+```
+
+Expected:
+
+```text
+Dockerfile
+index.html
+```
+
+### Question B: Build a Docker image with a custom tag and run it on a specific port
+
+Step 1: Build Docker image
+
+```powershell
+docker build -t mynginx:v1 .
+```
+
+Step 2: Verify the image
+
+```powershell
+docker images
+```
+
+Step 3: Run the container
+
+```powershell
+docker run -d --name mynginx-container -p 8080:80 mynginx:v1
+```
+
+Step 4: Check running containers
+
+```powershell
+docker ps
+```
+
+Step 5: Open browser
+
+```text
+http://localhost:8080
+```
+
+Expected output:
+
+![簡単にNginxでfastapiをデプロイする #Python - Qiita](https://images.openai.com/static-rsc-4/3YFhdQoWp3CdFa6ZhCD4RAyGAwE8el9ZsTuHeOBgGP-V6xesDrEId_Mq7V-QNJbwD00paWHj0YRGshS0yzvy9OCcKDzqBAgYy09CtixUeGwPixBoSvtmMcmgATPbD1kNH0DQtQxYqrUQrLuOWIn55fgC8UZ83VTRPjV74xZGdC3hzg7tQh3ufOMYppQ2V-n0?purpose=fullsize)
+
+```text
+Welcome to Docker!
+
+This is my first Nginx container.
+
+Application is running successfully.
+```
+
+Step 6: Stop container
+
+```powershell
+docker stop mynginx-container
+```
+
+Step 7: Remove container
+
+```powershell
+docker rm mynginx-container
+```
+
+Result: A custom Nginx Docker image is built and successfully executed on port 8080.
+
+### SET 3 – Integrating Docker with Kubernetes
+
+### Question A: Configure Kubernetes and Docker using local container images
+
+Aim: To integrate Docker images with a local Kubernetes cluster using Minikube.
+
+Requirements:
+
+* Docker Desktop
+
+* kubectl
+
+* Minikube
+
+Step 1: Install Docker Desktop
+
+[Docker Desktop](https://www.docker.com/products/docker-desktop/?utm_source=chatgpt.com)
+
+Step 2: Install kubectl
+
+Download using:
+
+[Install kubectl on Windows](https://kubernetes.io/docs/tasks/tools/install-kubectl-windows/?utm_source=chatgpt.com)
+
+Verify:
+
+```powershell
+kubectl version --client
+```
+
+Step 3: Install Minikube
+
+[Minikube installation](https://minikube.sigs.k8s.io/docs/start/?utm_source=chatgpt.com)
+
+Verify:
+
+```powershell
+minikube version
+```
+
+Step 4: Start Minikube
+
+```powershell
+minikube start --driver=docker
+```
+
+Step 5: Check cluster status
+
+```powershell
+minikube status
+```
+
+Step 6: Configure Docker to use Minikube's local image environment
+
+```powershell
+minikube docker-env --shell powershell | Invoke-Expression
+```
+
+Step 7: Pull Nginx image
+
+```powershell
+docker pull nginx:latest
+```
+
+Step 8: Tag the image
+
+```powershell
+docker tag nginx:latest mynginx:v1
+```
+
+Step 9: Verify images
+
+```powershell
+docker images
+```
+
+Step 10: Check Kubernetes nodes
+
+```powershell
+kubectl get nodes
+```
+
+Expected output:
+
+```text
+NAME       STATUS
+minikube   Ready
+```
+
+### Question B: Write a container setup script for a Kubernetes cluster environment
+
+Aim: To create a PowerShell script to prepare an Nginx Docker image for Kubernetes.
+
+Step 1: Create a project folder
+
+```powershell
+mkdir k8s-nginx
+cd k8s-nginx
+```
+
+Step 2: Create setup script
+
+```powershell
+notepad setup.ps1
+```
+
+Write:
+
+```powershell
+Write-Host "Starting Kubernetes Setup"
+
+# Start Minikube
+minikube start --driver=docker
+
+# Configure Docker environment
+minikube docker-env --shell powershell | Invoke-Expression
+
+# Pull Nginx image
+docker pull nginx:latest
+
+# Tag image
+docker tag nginx:latest mynginx:v1
+
+# Display Docker images
+docker images
+
+# Display Kubernetes nodes
+kubectl get nodes
+
+Write-Host "Setup Completed Successfully"
+```
+
+Step 3: Save the file
+
+Step 4: Execute the script
+
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass
+```
+
+```powershell
+.\setup.ps1
+```
+
+Step 5: Verify the image
+
+```powershell
+docker images
+```
+
+Step 6: Verify Kubernetes
+
+```powershell
+kubectl get nodes
+```
+
+Expected Output:
+
+```text
+Starting Kubernetes Setup
+
+NAME       STATUS
+minikube   Ready
+
+Setup Completed Successfully
+```
+
+Result: The Nginx Docker image is prepared for deployment in Kubernetes.
+
+### SET 4 – Kubernetes Deployment and Service Using Nginx
+
+### Question A: Write a Kubernetes YAML deployment configuration file to run and manage containerized pods.
+
+Aim: To create and manage Nginx pods using Kubernetes Deployment.
+
+Step 1: Start Minikube
+
+```powershell
+minikube start --driver=docker
+```
+
+Step 2: Create a file named deployment.yaml
+
+```powershell
+notepad deployment.yaml
+```
+
+Step 3: Write the following YAML program
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: nginx-deployment
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: nginx
+
+  template:
+    metadata:
+      labels:
+        app: nginx
+
+    spec:
+      containers:
+      - name: nginx-container
+        image: nginx:latest
+        ports:
+        - containerPort: 80
+```
+
+Explanation:
+
+| Keyword       | Description               |
+| ------------- | ------------------------- |
+| apiVersion    | Kubernetes API version    |
+| kind          | Specifies Deployment      |
+| metadata      | Deployment name           |
+| replicas      | Number of pods            |
+| selector      | Selects matching pods     |
+| template      | Defines pod configuration |
+| image         | Nginx Docker image        |
+| containerPort | Port used by Nginx        |
+
+Step 4: Apply deployment
+
+```powershell
+kubectl apply -f deployment.yaml
+```
+
+Step 5: Check deployments
+
+```powershell
+kubectl get deployments
+```
+
+Step 6: Check pods
+
+```powershell
+kubectl get pods
+```
+
+Expected output:
+
+```text
+NAME                                READY
+nginx-deployment-xxxxxxxxxx         1/1
+nginx-deployment-yyyyyyyyyy         1/1
+```
+
+Step 7: Describe deployment
+
+```powershell
+kubectl describe deployment nginx-deployment
+```
+
+### Question B: Write a Kubernetes service configuration file to expose a deployed containerized application externally.
+
+Aim: To expose the Nginx application using Kubernetes NodePort Service.
+
+Step 1: Create service.yaml
+
+```powershell
+notepad service.yaml
+```
+
+Step 2: Write the following YAML program
+
+```yaml
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: nginx-service
+
+spec:
+  type: NodePort
+
+  selector:
+    app: nginx
+
+  ports:
+  - port: 80
+    targetPort: 80
+    nodePort: 30080
+```
+
+Explanation:
+
+* `kind: Service` creates a service.
+
+* `type: NodePort` exposes the application externally.
+
+* `selector` connects the service to Nginx pods.
+
+* `port` specifies the service port.
+
+* `targetPort` specifies the container port.
+
+* `nodePort` specifies the external node port.
+
+Step 3: Apply service
+
+```powershell
+kubectl apply -f service.yaml
+```
+
+Step 4: Check services
+
+```powershell
+kubectl get services
+```
+
+Step 5: Access Nginx application
+
+```powershell
+minikube service nginx-service --url
+```
+
+Copy the displayed URL and open it in the browser.
+
+![轻量级 Kubernetes 发行版实践 - Hey! Linux](https://images.openai.com/static-rsc-4/lTYod32Ihznls-zJAJUf6tvu5Ix8IdZsIiVztVpJrOL6V2Oz71MsWz9yt1cVQ31vpXls8aoSiNQtWimHytSCri6Pq-NER6Nh1J_7a811Gv7wZH3AW4grZCTf6ecP_KWOsX63vUK7cXJZ_BrZ4341r7V-xjuR4d_nBocQygBG-p3NrbjXZL25m_WdGMK_E-Rf?purpose=fullsize)
+
+Step 6: Check all pods
+
+```powershell
+kubectl get pods
+```
+
+Step 7: Delete deployment and service after completion
+
+```powershell
+kubectl delete service nginx-service
+```
+
+```powershell
+kubectl delete deployment nginx-deployment
+```
+
+Result: Nginx pods are successfully deployed and exposed externally using Kubernetes Service.
+
+### SET 5 – Selenium Installation and Browser Automation
+
+### Question A: Install and explore Selenium for automated testing by setting up the WebDriver environment.
+
+Aim: To install Selenium and configure the WebDriver environment for automated browser testing.
+
+Requirements:
+
+* Python
+
+* Google Chrome
+
+* Selenium
+
+* Docker with Nginx
+
+Step 1: Check Python installation
+
+```powershell
+python --version
+```
+
+Step 2: Install Selenium
+
+```powershell
+pip install selenium
+```
+
+Step 3: Verify Selenium installation
+
+```powershell
+pip show selenium
+```
+
+Step 4: Start an Nginx container
+
+```powershell
+docker run -d --name selenium-nginx -p 8080:80 nginx
+```
+
+Step 5: Open Nginx application
+
+```text
+http://localhost:8080
+```
+
+Step 6: Check Selenium using Python
+
+Create a file:
+
+```powershell
+notepad test.py
+```
+
+Write:
+
+```python
+from selenium import webdriver
+
+# Create Chrome browser
+driver = webdriver.Chrome()
+
+# Open Nginx website
+driver.get("http://localhost:8080")
+
+# Display page title
+print("Page Title:", driver.title)
+
+# Close browser
+driver.quit()
+```
+
+Step 7: Execute the program
+
+```powershell
+python test.py
+```
+
+Note: Install Google Chrome beforehand. Recent Selenium versions use Selenium Manager to obtain the compatible ChromeDriver automatically, so a separate manual driver download is generally unnecessary.
+
+Expected Output:
+
+```text
+Page Title: Welcome to nginx!
+```
+
+### Question B: Write a basic Selenium script to launch a browser, open a target web page, and verify its title.
+
+Aim: To automate Chrome browser testing using Selenium and verify the webpage title.
+
+Step 1: Create a Python file
+
+```powershell
+notepad title_test.py
+```
+
+Step 2: Write the program
+
+```python
+from selenium import webdriver
+
+# Launch Chrome browser
+driver = webdriver.Chrome()
+
+# Open target website
+driver.get("http://localhost:8080")
+
+# Get actual title
+actual_title = driver.title
+
+# Expected title
+expected_title = "Welcome to nginx!"
+
+# Verify title
+if actual_title == expected_title:
+    print("Test Passed")
+else:
+    print("Test Failed")
+
+# Display title
+print("Actual Title:", actual_title)
+
+# Close browser
+driver.quit()
+```
+
+Step 3: Execute
+
+```powershell
+python title_test.py
+```
+
+Expected Output:
+
+```text
+Test Passed
+Actual Title: Welcome to nginx!
+```
+
+Result: Selenium is successfully installed and the Nginx webpage title is verified through automated testing.
+
+### SET 6 – JavaScript and Selenium Testing
+
+### Question A: Write a simple program in JavaScript and perform testing using Selenium.
+
+Aim: To develop a simple JavaScript addition program and test it using Selenium.
+
+Step 1: Create a project folder
+
+```powershell
+mkdir selenium-js
+cd selenium-js
+```
+
+Step 2: Create an HTML file
+
+```powershell
+notepad index.html
+```
+
+Write:
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Addition</title>
+</head>
+<body>
+
+<h2>Addition Program</h2>
+
+<input type="number" id="num1" placeholder="Enter first number">
+
+<input type="number" id="num2" placeholder="Enter second number">
+
+<button id="addBtn" onclick="addNumbers()">Add</button>
+
+<h3 id="result"></h3>
+
+<script>
+function addNumbers() {
+
+    let a = Number(document.getElementById("num1").value);
+
+    let b = Number(document.getElementById("num2").value);
+
+    let sum = a + b;
+
+    document.getElementById("result").innerHTML =
+        "Result: " + sum;
+}
+</script>
+
+</body>
+</html>
+```
+
+Step 3: Create a Dockerfile
+
+```powershell
+notepad Dockerfile
+```
+
+Write:
+
+```dockerfile
+FROM nginx:latest
+
+COPY index.html /usr/share/nginx/html/index.html
+
+EXPOSE 80
+```
+
+Step 4: Build Docker image
+
+```powershell
+docker build -t jsapp:v1 .
+```
+
+Step 5: Run container
+
+```powershell
+docker run -d --name js-container -p 8080:80 jsapp:v1
+```
+
+Step 6: Open application
+
+```text
+http://localhost:8080
+```
+
+### Selenium Testing Program
+
+Step 7: Install Node.js and Selenium WebDriver
+
+Download Node.js:
+
+[Download Node.js](https://nodejs.org/?utm_source=chatgpt.com)
+
+Check installation:
+
+```powershell
+node --version
+```
+
+Create a Node.js project:
+
+```powershell
+npm init -y
+```
+
+Install Selenium:
+
+```powershell
+npm install selenium-webdriver
+```
+
+Step 8: Create test.js
+
+```powershell
+notepad test.js
+```
+
+Write:
+
+```javascript
+const { Builder, By } = require('selenium-webdriver');
+
+async function testAddition() {
+
+    let driver = await new Builder()
+        .forBrowser('chrome')
+        .build();
+
+    try {
+
+        await driver.get("http://localhost:8080");
+
+        await driver.findElement(By.id("num1")).sendKeys("10");
+
+        await driver.findElement(By.id("num2")).sendKeys("20");
+
+        await driver.findElement(By.id("addBtn")).click();
+
+        let result = await driver.findElement(By.id("result")).getText();
+
+        console.log("Output:", result);
+
+        if (result === "Result: 30") {
+            console.log("Test Passed");
+        } else {
+            console.log("Test Failed");
+        }
+
+    } finally {
+
+        await driver.quit();
+
+    }
+}
+
+testAddition();
+```
+
+Step 9: Execute Selenium test
+
+```powershell
+node test.js
+```
+
+Expected Output:
+
+```text
+Output: Result: 30
+Test Passed
+```
+
+### Question B: Write a Selenium automation script in JavaScript to locate a form element by its ID and click it.
+
+Aim: To locate a form using its ID and perform a click operation using Selenium.
+
+Step 1: Create an HTML file
+
+```powershell
+notepad form.html
+```
+
+Write:
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Testing</title>
+</head>
+<body>
+
+<h2>Registration Form</h2>
+
+<form id="myForm">
+
+    <input type="text" placeholder="Enter Name">
+
+    <button type="button" id="submitBtn">
+        Submit
+    </button>
+
+</form>
+
+<p id="message"></p>
+
+<script>
+document.getElementById("myForm").addEventListener("click", function() {
+
+    document.getElementById("message").innerHTML =
+        "Form Clicked Successfully";
+
+});
+</script>
+
+</body>
+</html>
+```
+
+Step 2: Create a Dockerfile for this page
+
+```dockerfile
+FROM nginx:latest
+
+COPY form.html /usr/share/nginx/html/index.html
+
+EXPOSE 80
+```
+
+Save this Dockerfile in the same directory as `form.html`.
+
+Step 3: Build image
+
+```powershell
+docker build -t formapp:v1 .
+```
+
+Step 4: Run container
+
+```powershell
+docker run -d --name form-container -p 8080:80 formapp:v1
+```
+
+Step 5: Create Selenium JavaScript file
+
+```powershell
+notepad formtest.js
+```
+
+Write:
+
+```javascript
+const { Builder, By } = require('selenium-webdriver');
+
+async function testForm() {
+
+    let driver = await new Builder()
+        .forBrowser('chrome')
+        .build();
+
+    try {
+
+        await driver.get("http://localhost:8080");
+
+        // Locate form using ID
+        let form = await driver.findElement(By.id("myForm"));
+
+        // Click the form
+        await form.click();
+
+        let message = await driver.findElement(By.id("message")).getText();
+
+        console.log(message);
+
+    } finally {
+
+        await driver.quit();
+
+    }
+}
+
+testForm();
+```
+
+Step 6: Execute
+
+```powershell
+node formtest.js
+```
+
+Expected Output:
+
+```text
+Form Clicked Successfully
+```
+
+Result: JavaScript programs are successfully tested using Selenium automation.
+
+### SET 7 – Selenium Form Automation and Validation
+
+### Question A: Write a Selenium test script to input text into a registration form field and submit it.
+
+Aim: To automate registration form submission using Selenium.
+
+Step 1: Create a project folder
+
+```powershell
+mkdir registration
+cd registration
+```
+
+Step 2: Create index.html
+
+```powershell
+notepad index.html
+```
+
+Write:
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Form</title>
+</head>
+<body>
+
+<h2>User Registration</h2>
+
+<form onsubmit="registerUser(event)">
+
+    <input type="text" id="username"
+           placeholder="Enter Username" required>
+
+    <br><br>
+
+    <input type="email" id="email"
+           placeholder="Enter Email" required>
+
+    <br><br>
+
+    <button type="submit" id="submitBtn">
+        Register
+    </button>
+
+</form>
+
+<h3 id="message"></h3>
+
+<script>
+function registerUser(event) {
+
+    event.preventDefault();
+
+    document.getElementById("message").innerHTML =
+        "Registration Successful";
+
+}
+</script>
+
+</body>
+</html>
+```
+
+Step 3: Create Dockerfile
+
+```dockerfile
+FROM nginx:latest
+
+COPY index.html /usr/share/nginx/html/index.html
+
+EXPOSE 80
+```
+
+Step 4: Build Docker image
+
+```powershell
+docker build -t registration:v1 .
+```
+
+Step 5: Run container
+
+```powershell
+docker run -d --name registration-container -p 8080:80 registration:v1
+```
+
+Step 6: Create Selenium script
+
+```powershell
+notepad register_test.py
+```
+
+Write:
+
+```python
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+
+# Launch browser
+driver = webdriver.Chrome()
+
+# Open registration page
+driver.get("http://localhost:8080")
+
+# Enter username
+driver.find_element(By.ID, "username").send_keys("Neeraj")
+
+# Enter email
+driver.find_element(By.ID, "email").send_keys("neeraj@gmail.com")
+
+# Click register button
+driver.find_element(By.ID, "submitBtn").click()
+
+# Display success message
+message = driver.find_element(By.ID, "message").text
+
+print(message)
+
+# Close browser
+driver.quit()
+```
+
+Step 7: Execute
+
+```powershell
+python register_test.py
+```
+
+Expected Output:
+
+```text
+Registration Successful
+```
+
+### Question B: Write a Selenium test script that validates user inputs and checks for an expected success message on a webpage.
+
+Aim: To validate registration form inputs and verify the success message using Selenium.
+
+Step 1: Create validation_test.py
+
+```powershell
+notepad validation_test.py
+```
+
+Step 2: Write the program
+
+```python
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+
+driver = webdriver.Chrome()
+
+driver.get("http://localhost:8080")
+
+# Enter valid username
+username = driver.find_element(By.ID, "username")
+username.send_keys("Neeraj")
+
+# Enter valid email
+email = driver.find_element(By.ID, "email")
+email.send_keys("neeraj@gmail.com")
+
+# Validate username
+if username.get_attribute("value") == "Neeraj":
+    print("Username Valid")
+else:
+    print("Username Invalid")
+
+# Validate email
+if email.get_attribute("value") == "neeraj@gmail.com":
+    print("Email Valid")
+else:
+    print("Email Invalid")
+
+# Submit registration
+driver.find_element(By.ID, "submitBtn").click()
+
+# Check success message
+message = driver.find_element(By.ID, "message").text
+
+if message == "Registration Successful":
+    print("Test Passed")
+else:
+    print("Test Failed")
+
+driver.quit()
+```
+
+Step 3: Execute the program
+
+```powershell
+python validation_test.py
+```
+
+Expected Output:
+
+```text
+Username Valid
+Email Valid
+Test Passed
+```
+
+Result: Registration form submission and input validation are successfully performed using Selenium.
+
+### SET 8 – Selenium Containerization Using Docker
+
+### Question A: Perform Selenium containerization by packaging a testing script and its dependencies inside a Docker container.
+
+Aim: To package Selenium test scripts and required dependencies inside Docker containers.
+
+Requirements:
+
+* Docker Desktop
+
+* Nginx
+
+* Selenium
+
+* Python
+
+Step 1: Create project directory
+
+```powershell
+mkdir selenium-docker
+cd selenium-docker
+mkdir site
+```
+
+Step 2: Create an HTML application
+
+```powershell
+notepad site/index.html
+```
+
+Write:
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Selenium Docker Testing</title>
+</head>
+<body>
+
+<h1>Welcome to Selenium Testing</h1>
+
+<p id="message">Application Running Successfully</p>
+
+<button id="testBtn"
+onclick="document.getElementById('message').innerHTML='Testing Successful'">
+Test Application
+</button>
+
+</body>
+</html>
+```
+
+Step 3: Create a Dockerfile for Nginx
+
+```powershell
+notepad Dockerfile
+```
+
+Write:
+
+```dockerfile
+FROM nginx:latest
+
+COPY site/index.html /usr/share/nginx/html/index.html
+
+EXPOSE 80
+```
+
+Step 4: Create Selenium test script
+
+```powershell
+notepad test.py
+```
+
+Write:
+
+```python
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+
+# Connect to Selenium container
+options = webdriver.ChromeOptions()
+
+driver = webdriver.Remote(
+    command_executor="http://selenium:4444",
+    options=options
+)
+
+try:
+
+    # Open Nginx application
+    driver.get("http://web")
+
+    # Check page title
+    print("Title:", driver.title)
+
+    # Click button
+    driver.find_element(By.ID, "testBtn").click()
+
+    # Verify message
+    message = driver.find_element(By.ID, "message").text
+
+    print("Message:", message)
+
+    if message == "Testing Successful":
+        print("Test Passed")
+    else:
+        print("Test Failed")
+
+finally:
+
+    driver.quit()
+```
+
+Step 5: Create Dockerfile for Selenium testing
+
+```powershell
+notepad Dockerfile.test
+```
+
+Write:
+
+```dockerfile
+FROM python:3.12-slim
+
+WORKDIR /app
+
+RUN pip install selenium
+
+COPY test.py .
+
+CMD ["python", "test.py"]
+```
+
+This Dockerfile:
+
+* Uses Python as the base image.
+
+* Creates an application directory.
+
+* Installs Selenium.
+
+* Copies the test script.
+
+* Executes the test program.
+
+Step 6: Create Docker Compose configuration
+
+```powershell
+notepad compose.yaml
+```
+
+Write:
+
+```yaml
+services:
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nginx-web
+    ports:
+      - "8080:80"
+
+  selenium:
+    image: selenium/standalone-chrome:latest
+    container_name: selenium-browser
+    ports:
+      - "4444:4444"
+
+  tests:
+    build:
+      context: .
+      dockerfile: Dockerfile.test
+    container_name: selenium-tests
+    depends_on:
+      - web
+      - selenium
+```
+
+Step 7: Start Nginx and Selenium containers
+
+```powershell
+docker compose up -d web selenium
+```
+
+Step 8: Check containers
+
+```powershell
+docker ps
+```
+
+Step 9: Execute Selenium tests inside Docker
+
+```powershell
+docker compose run --rm tests
+```
+
+The Selenium script connects to the browser container through the internal Docker network.
+
+Expected Output:
+
+```text
+Title: Selenium Docker Testing
+
+Message: Testing Successful
+
+Test Passed
+```
+
+Step 10: Stop all containers
+
+```powershell
+docker compose down
+```
+
+### Question B: Write a script or command set to execute Selenium automated test cases inside an isolated container environment.
+
+Aim: To execute Selenium automated testing inside an isolated Docker environment.
+
+Step 1: Open the existing project directory
+
+```powershell
+cd selenium-docker
+```
+
+Step 2: Build all images
+
+```powershell
+docker compose build
+```
+
+Step 3: Start application and Selenium browser
+
+```powershell
+docker compose up -d web selenium
+```
+
+Step 4: Execute test container
+
+```powershell
+docker compose run --rm tests
+```
+
+Step 5: Display running containers
+
+```powershell
+docker ps
+```
+
+Step 6: Display application logs
+
+```powershell
+docker logs nginx-web
+```
+
+Step 7: Stop and remove containers
+
+```powershell
+docker compose down
+```
+
+Result: Selenium scripts and their dependencies are successfully packaged and executed inside isolated Docker containers.
+
+### SET 9 – Running Containerized Applications with Selenium
+
+### Question A: Write a script demonstrating how to run a containerized application and execute Selenium tests against it.
+
+Aim: To run an Nginx application inside Docker and test it using Selenium automation.
+
+Step 1: Create project directory
+
+```powershell
+mkdir nginx-selenium
+cd nginx-selenium
+```
+
+Step 2: Create an HTML application
+
+```powershell
+notepad index.html
+```
+
+Write:
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Docker Selenium Application</title>
+</head>
+<body>
+
+<h1>Welcome to Docker</h1>
+
+<p id="status">Application is Running</p>
+
+<button id="btn"
+onclick="document.getElementById('status').innerHTML='Test Successful'">
+Click Here
+</button>
+
+</body>
+</html>
+```
+
+Step 3: Create Dockerfile
+
+```powershell
+notepad Dockerfile
+```
+
+Write:
+
+```dockerfile
+FROM nginx:latest
+
+COPY index.html /usr/share/nginx/html/index.html
+
+EXPOSE 80
+```
+
+Step 4: Build Docker image
+
+```powershell
+docker build -t nginx-selenium:v1 .
+```
+
+Step 5: Run Nginx application
+
+```powershell
+docker run -d --name nginx-app -p 8080:80 nginx-selenium:v1
+```
+
+Step 6: Open application
+
+```text
+http://localhost:8080
+```
+
+Step 7: Start Selenium Chrome container
+
+Open another PowerShell terminal:
+
+```powershell
+docker run -d --name selenium-browser -p 4444:4444 selenium/standalone-chrome:latest
+```
+
+Wait until the Selenium container is ready. You can check its status at:
+
+```text
+http://localhost:4444/status
+```
+
+Step 8: Install Selenium on your machine
+
+```powershell
+pip install selenium
+```
+
+Step 9: Create Selenium test script
+
+```powershell
+notepad test.py
+```
+
+Write:
+
+```python
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+
+# Configure Chrome
+options = webdriver.ChromeOptions()
+
+# Connect to Selenium container
+driver = webdriver.Remote(
+    command_executor="http://localhost:4444",
+    options=options
+)
+
+try:
+
+    # Open Docker application
+    driver.get("http://host.docker.internal:8080")
+
+    # Verify title
+    print("Page Title:", driver.title)
+
+    # Click button
+    driver.find_element(By.ID, "btn").click()
+
+    # Get status message
+    message = driver.find_element(By.ID, "status").text
+
+    print("Status:", message)
+
+    if message == "Test Successful":
+        print("Automation Test Passed")
+    else:
+        print("Automation Test Failed")
+
+finally:
+
+    driver.quit()
+```
+
+Step 10: Execute Selenium test
+
+```powershell
+python test.py
+```
+
+Expected Output:
+
+```text
+Page Title: Docker Selenium Application
+
+Status: Test Successful
+
+Automation Test Passed
+```
+
+Step 11: Stop containers
+
+```powershell
+docker stop nginx-app selenium-browser
+```
+
+Step 12: Remove containers
+
+```powershell
+docker rm nginx-app selenium-browser
+```
+
+Result: The Nginx application is successfully containerized and tested using Selenium running in a separate Docker container.
+
+### Question B: Write a short lab implementation report summarizing the steps for Selenium containerization and automated testing.
+
+Aim: To prepare a lab implementation report on Selenium containerization and automated testing using Docker and Nginx.
+
+Implementation Procedure:
+
+* Docker Desktop was installed and configured.
+
+* Nginx was selected as the web server.
+
+* An HTML application was created.
+
+* A Dockerfile was written to package the application.
+
+* A Docker image was created using the `docker build` command.
+
+* The Nginx application was executed inside a Docker container.
+
+* Selenium was installed and configured for browser automation.
+
+* A Selenium test script was developed to open the application.
+
+* Automated testing was performed by clicking buttons and verifying webpage messages.
+
+* The Selenium test execution was verified through the output.
+
+Commands Used:
+
+```powershell
+docker build -t nginx-selenium:v1 .
+```
+
+```powershell
+docker run -d -p 8080:80 nginx-selenium:v1
+```
+
+```powershell
+docker run -d -p 4444:4444 selenium/standalone-chrome:latest
+```
+
+```powershell
+pip install selenium
+```
+
+```powershell
+python test.py
+```
+
+Expected Result:
+
+```text
+Page Title: Docker Selenium Application
+
+Status: Test Successful
+
+Automation Test Passed
+```
+
+Conclusion: Selenium containerization was successfully performed using Docker. The Nginx application was deployed inside a Docker container, and automated browser testing was executed using Selenium. This approach provides an isolated and consistent testing environment.
+
+### Important Notes for Your Lab Examination
+
+### 1\. Software installation links
+
+| Software       | Download      |
+| -------------- | ------------- |
+| Docker Desktop | Download      |
+| Nginx          | Download      |
+| Python         | Download      |
+| Node.js        | Download      |
+| Selenium       | Documentation |
+| Minikube       | Download      |
+| Kubernetes     | Tools         |
+
+### 2\. Important corrections for execution
+
+* For Sets 1–4, Docker Desktop must be running.
+
+* For Sets 3–4, Minikube and kubectl must be installed.
+
+* For Sets 5–7, install Google Chrome and Selenium.
+
+* For Sets 8–9, wait until the Selenium browser container is ready before executing tests.
+
+For Set 8, execute this command before running the test container:
+
+```powershell
+docker compose build
+```
+
+Then:
+
+```powershell
+docker compose up -d web selenium
+```
+
+Check Selenium readiness at `http://localhost:4444/status` before running:
+
+```powershell
+docker compose run --rm tests
+```
+
+For Set 9, also wait for the Selenium status endpoint to report readiness before executing `python test.py`.
+
+### 3\. Important Docker commands for practicals
+
+| Command                        | Purpose                  |
+| ------------------------------ | ------------------------ |
+| docker --version               | Check Docker version     |
+| docker pull nginx              | Download Nginx image     |
+| docker images                  | List images              |
+| docker build -t name .         | Build image              |
+| docker run -d -p 8080:80 nginx | Run container            |
+| docker ps                      | List active containers   |
+| docker ps -a                   | List all containers      |
+| docker stop name               | Stop container           |
+| docker rm name                 | Remove container         |
+| docker logs name               | View container logs      |
+| docker compose up -d           | Start services           |
+| docker compose down            | Stop and remove services |
+
+One important point: Nginx is used as the web server in the Docker and Kubernetes practicals. Selenium is used for browser automation, and JavaScript is used in Set 6.
+
+You now have all 18 practical questions (A and B for Sets 1–9), without viva questions, using Windows commands and Nginx wherever applicable.
