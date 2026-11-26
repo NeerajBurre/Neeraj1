@@ -1,0 +1,1637 @@
+Experiment 1: User Registration Form
+1. Question
+1. Write code for a user registration form for an event with basic and additional input fields (Registration Form).
+2. Theory
+HTML (HyperText Markup Language) is used to create web pages. A registration form collects information from users who want to participate in an event.
+
+We use different HTML tags:
+- <form> – Creates a form.
+- <input> – Takes user information.
+- type="text" – Accepts text.
+- type="email" – Accepts email.
+- type="radio" – Selects one option.
+- <select> – Creates a dropdown.
+- <option> – Provides dropdown choices.
+- submit – Creates a submit button.
+3. Code
+Save as index.html.
+<html>
+<body>
+
+<h2>Registration Form</h2>
+
+<form>
+Name: <input type="text"><br><br>
+
+Email: <input type="email"><br><br>
+
+Age: <input type="number"><br><br>
+
+Gender:
+<input type="radio" name="g">Male
+<input type="radio" name="g">Female<br><br>
+
+College: <input type="text"><br><br>
+
+Event:
+<select>
+<option>Dance</option>
+<option>Singing</option>
+<option>Sports</option>
+</select><br><br>
+
+<input type="submit" value="Register">
+
+</form>
+</body>
+</html>
+
+4. How to Execute
+1. Open VS Code or Notepad.
+2. Create a file named index.html.
+3. Write the code.
+4. Save the file.
+5. Open the file in Chrome.
+5. Expected Output
+A registration form displaying:
+- Name
+- Email
+- Age
+- Gender
+- College
+- Event
+- Register button
+Experiment 2: Simple Pipeline Using Jenkins
+1. Question
+2. Create a simple pipeline using Jenkins.
+2. Theory
+Jenkins is an open-source automation tool used in DevOps.
+
+A pipeline is a sequence of steps that Jenkins executes automatically.
+
+Important terms:
+- Pipeline: Complete automation process.
+- Agent: Specifies where the pipeline runs.
+- Stage: Divides the pipeline into different parts.
+- Steps: Contains commands.
+- Echo: Displays messages.
+3. Code
+Create a Pipeline in Jenkins and paste:
+pipeline {
+    agent any
+
+    stages {
+        stage('Hello') {
+            steps {
+                echo 'Hello World'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo 'Building Project'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Testing Project'
+            }
+        }
+    }
+}
+
+4. How to Execute
+1. Open Jenkins in your browser.
+2. Click New Item.
+3. Enter SimplePipeline.
+4. Select Pipeline.
+5. Click OK.
+6. Find the Pipeline section.
+7. Select Pipeline Script.
+8. Paste the code.
+9. Click Save.
+10. Click Build Now.
+11. Open Console Output.
+5. Expected Output
+Hello World
+Building Project
+Testing Project
+
+Finished: SUCCESS
+
+Experiment 3: Workspace File Handling Pipeline Using Jenkins
+1. Question
+3. Create a workspace file handling pipeline using Jenkins.
+2. Theory
+A workspace is a directory where Jenkins stores project files during execution.
+
+Jenkins can create, read and copy files inside its workspace.
+
+Important commands:
+- writeFile – Creates a file.
+- readFile – Reads a file.
+- fileExists – Checks whether a file exists.
+- echo – Displays messages.
+3. Code
+pipeline {
+    agent any
+
+    stages {
+        stage('Create File') {
+            steps {
+                writeFile file: 'test.txt',
+                          text: 'Hello Jenkins'
+            }
+        }
+
+        stage('Read File') {
+            steps {
+                script {
+                    def data = readFile('test.txt')
+                    echo data
+                }
+            }
+        }
+
+        stage('Copy File') {
+            steps {
+                script {
+                    def data = readFile('test.txt')
+                    writeFile file: 'copy.txt',
+                              text: data
+                }
+                echo 'File Copied'
+            }
+        }
+    }
+}
+
+4. How to Execute
+1. Open Jenkins.
+2. Click New Item.
+3. Enter FilePipeline.
+4. Select Pipeline.
+5. Click OK.
+6. Select Pipeline Script.
+7. Paste the code.
+8. Save and click Build Now.
+9. Check Console Output.
+10. Open Workspace to see test.txt and copy.txt.
+5. Expected Output
+Hello Jenkins
+File Copied
+
+Finished: SUCCESS
+
+Two files will be created:
+- test.txt
+- copy.txt
+Experiment 4: Source Code Management Using GitHub
+1. Question
+4. Practice Source Code Management (SCM) on GitHub using the source code developed in Experiment 1.
+2. Theory
+SCM stands for Source Code Management.
+
+It is used to store, manage and track changes in source code.
+
+Git is a version control system used to track code changes.
+
+GitHub is an online platform used to store Git repositories.
+
+Important Git commands:
+Command	Use
+git init	Initializes Git
+git add .	Adds files
+git commit	Saves changes
+git push	Uploads code
+git pull	Downloads updates
+git status	Checks file status
+
+
+3. Commands / Solution
+First, create a GitHub repository named RegistrationForm.
+
+Open the terminal inside your Experiment 1 folder.
+
+Execute these commands one by one:
+git init
+
+git add .
+
+git commit -m "First commit"
+
+Connect your GitHub repository:
+git remote add origin YOUR_GITHUB_REPOSITORY_URL
+
+Rename the branch:
+git branch -M main
+
+Upload the code:
+git push -u origin main
+
+4. How to Execute
+1. Install Git.
+2. Create a GitHub account.
+3. Create a new repository.
+4. Open the Experiment 1 folder in VS Code.
+5. Open the terminal.
+6. Execute the above commands.
+7. Refresh your GitHub repository.
+5. Expected Output
+Your registration form source code will be uploaded and visible in your GitHub repository.
+Experiment 5: Parameterized Pipeline Using Jenkins
+1. Question
+5. Implement a parameterized pipeline using Jenkins.
+2. Theory
+A parameterized pipeline allows users to provide input before executing a Jenkins job.
+
+For example, we can ask the user to enter their name.
+
+Jenkins uses the parameters keyword to accept input.
+
+Important terms:
+- parameters – Defines input values.
+- string – Accepts text.
+- params – Accesses entered values.
+- echo – Displays the values.
+3. Code
+pipeline {
+    agent any
+
+    parameters {
+        string(name: 'USERNAME',
+               defaultValue: 'Student',
+               description: 'Enter Name')
+    }
+
+    stages {
+        stage('Welcome') {
+            steps {
+                echo "Welcome ${params.USERNAME}"
+            }
+        }
+    }
+}
+
+4. How to Execute
+1. Open Jenkins.
+2. Click New Item.
+3. Enter ParameterPipeline.
+4. Select Pipeline.
+5. Click OK.
+6. Paste the code in Pipeline Script.
+7. Click Save.
+8. Click Build with Parameters.
+9. Enter your name.
+10. Click Build.
+5. Expected Output
+If you enter Krishna:
+Welcome Krishna
+
+Finished: SUCCESS
+
+Experiment 6: GitHub Profile README Using Markdown
+1. Question
+6. Create a GitHub Profile README showcasing identity, skills, and activity using Markdown.
+2. Theory
+Markdown is a simple formatting language used to create readable documents.
+
+GitHub uses Markdown to display README files.
+
+A Profile README is used to introduce yourself and showcase your skills.
+
+Important Markdown symbols:
+Symbol	Use
+#	Main heading
+##	Subheading
+**text**	Bold text
+*text*	Italic text
+-	Bullet points
+[text](link)	Add a link
+
+
+3. Code
+Create a file named README.md.
+# Hi, I'm Krishna!
+
+## About Me
+- I am a Computer Science Student.
+- Learning DevOps and Programming.
+
+## Skills
+- Python
+- Java
+- HTML
+- Git
+- Docker
+
+## Hobbies
+- Coding
+- Learning New Technologies
+
+## Contact
+Email: example@gmail.com
+
+4. How to Execute
+1. Open GitHub.
+2. Create a new repository.
+3. Name it exactly the same as your GitHub username.
+4. Make the repository public.
+5. Add a file named README.md.
+6. Paste the above Markdown code.
+7. Commit the changes.
+8. Open your GitHub profile.
+5. Expected Output
+Your GitHub profile will display:
+- Your name.
+- About Me section.
+- Skills.
+- Hobbies.
+- Contact information.
+Experiment 7: Scheduled Pipeline Using Jenkins
+1. Question
+7. Implement a scheduled pipeline using Jenkins.
+2. Theory
+A scheduled pipeline executes automatically at a particular time without manually clicking Build Now.
+
+Jenkins uses a cron expression to schedule jobs.
+
+The triggers keyword is used to define the schedule.
+
+Important terms:
+- triggers – Defines the schedule.
+- cron – Specifies execution time.
+- echo – Displays messages.
+3. Code
+pipeline {
+    agent any
+
+    triggers {
+        cron('H/5 * * * *')
+    }
+
+    stages {
+        stage('Scheduled Job') {
+            steps {
+                echo 'Jenkins Scheduled Pipeline'
+            }
+        }
+    }
+}
+
+Note: H/5 * * * * means Jenkins runs approximately every 5 minutes.
+4. How to Execute
+1. Open Jenkins.
+2. Create a new Pipeline.
+3. Name it ScheduledPipeline.
+4. Select Pipeline.
+5. Paste the code.
+6. Click Save.
+7. Wait for the scheduled execution.
+8. Check Build History and Console Output.
+5. Expected Output
+Jenkins Scheduled Pipeline
+
+Finished: SUCCESS
+
+The pipeline will execute automatically approximately every five minutes.
+Experiment 8: Code Snippet Library Repository on GitHub
+1. Question
+8. Create a personal or collaborative Code Snippet Library Repository on GitHub.
+2. Theory
+A code snippet is a small piece of reusable programming code.
+
+A Code Snippet Library is a GitHub repository used to store useful code examples.
+
+It helps programmers save, organize and reuse code whenever required.
+
+Examples:
+- Python programs.
+- Java programs.
+- HTML programs.
+- JavaScript programs.
+3. Solution
+Create a GitHub repository named Code-Snippets.
+
+Create a file named hello.py.
+
+Python Code:
+print("Hello World")print("Welcome to Python")
+
+
+Create another file named hello.java.
+
+Java Code:
+class Hello {
+    public static void main(String[] args) {
+        System.out.println("Hello World");
+    }
+}
+
+Create a README.md file.
+# Code Snippet Library
+
+This repository contains useful code snippets.
+
+## Languages
+- Python
+- Java
+- HTML
+- JavaScript
+
+## Purpose
+To store and reuse programs.
+
+4. How to Execute
+1. Open GitHub.
+2. Create a repository named Code-Snippets.
+3. Add hello.py.
+4. Add hello.java.
+5. Add README.md.
+6. Commit all files.
+7. Open the repository.
+5. Expected Output
+A GitHub repository containing:
+- README.md
+- hello.py
+- hello.java
+Your code snippets will be stored online.
+Experiment 9: Multi-Stage Pipeline Using Jenkins
+1. Question
+9. Implement a multi-stage pipeline using Jenkins.
+2. Theory
+A multi-stage pipeline divides the automation process into multiple stages.
+
+Each stage performs a different task.
+
+For example:
+- Build – Builds the project.
+- Test – Tests the project.
+- Deploy – Deploys the project.
+Jenkins executes these stages one after another.
+3. Code
+pipeline {
+    agent any
+
+    stages {
+        stage('Build') {
+            steps {
+                echo 'Building Project'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Testing Project'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo 'Deploying Project'
+            }
+        }
+    }
+}
+
+4. How to Execute
+1. Open Jenkins.
+2. Click New Item.
+3. Enter MultiStagePipeline.
+4. Select Pipeline.
+5. Click OK.
+6. Paste the code.
+7. Click Save.
+8. Click Build Now.
+9. Open Console Output.
+5. Expected Output
+Building Project
+Testing Project
+Deploying Project
+
+Finished: SUCCESS
+
+Jenkins will display three stages:
+1. Build
+2. Test
+3. Deploy
+Experiment 10: Git Branching Story Project – A Tale in Branches
+1. Question
+10. Create a Git Branching Story Project – "A Tale in Branches" using Git branches, where each branch represents a chapter, and finally merge all chapters into a single book.html file.
+2. Theory
+Git branching allows developers to create separate versions of a project.
+
+Each branch can contain different changes without affecting the main branch.
+
+In this experiment, each branch represents one chapter of a story.
+
+Important Git commands:
+Command	Use
+git init	Creates Git repository
+git branch	Creates a branch
+git checkout	Switches branches
+git add	Adds files
+git commit	Saves changes
+git merge	Merges branches
+
+
+3. Solution / Commands
+Step 1: Create a project folder
+mkdir Story
+cd Story
+
+Step 2: Initialize Git
+git init
+
+Step 3: Create Chapter 1
+git checkout -b chapter1
+
+Create a file named chapter1.html and write:
+<h2>Chapter 1</h2>
+<p>Once upon a time, there lived a boy.</p>
+
+Save and commit:
+git add .
+git commit -m "Chapter 1"
+
+Step 4: Create Chapter 2
+git checkout main
+git checkout -b chapter2
+
+Create chapter2.html:
+<h2>Chapter 2</h2>
+<p>He went on an adventure.</p>
+
+Commit:
+git add .
+git commit -m "Chapter 2"
+
+Step 5: Create Chapter 3
+git checkout main
+git checkout -b chapter3
+
+Create chapter3.html:
+<h2>Chapter 3</h2>
+<p>Finally, he found a treasure.</p>
+
+Commit:
+git add .
+git commit -m "Chapter 3"
+
+Step 6: Merge all chapters
+git checkout main
+git merge chapter1
+git merge chapter2
+git merge chapter3
+
+Step 7: Create the final book.html
+
+Create a file named book.html:
+<html>
+<body>
+
+<h1>A Tale in Branches</h1>
+
+<h2>Chapter 1</h2>
+<p>Once upon a time, there lived a boy.</p>
+
+<h2>Chapter 2</h2>
+<p>He went on an adventure.</p>
+
+<h2>Chapter 3</h2>
+<p>Finally, he found a treasure.</p>
+
+</body>
+</html>
+
+Save and commit:
+git add book.html
+git commit -m "Final Book"
+
+4. How to Execute
+1. Install Git.
+2. Open VS Code.
+3. Create a Story folder.
+4. Open its terminal.
+5. Execute the commands step by step.
+6. Create three branches.
+7. Add one chapter to each branch.
+8. Merge all branches into main.
+9. Create book.html.
+10. Open book.html in Chrome.
+5. Expected Output
+The final book.html displays:
+
+A Tale in Branches
+- Chapter 1: Once upon a time, there lived a boy.
+- Chapter 2: He went on an adventure.
+- Chapter 3: Finally, he found a treasure.
+All three chapters are combined into one HTML file.
+
+
+
+
+Experiment 11: File Creation and Copying Using Jenkins Freestyle Project
+1. Question
+11. Demonstrate file creation and copying using a Jenkins Freestyle Project.
+2. Theory
+Jenkins is an automation tool used to execute tasks automatically.
+
+A Freestyle Project is a simple Jenkins job used to execute commands.
+
+In this experiment, Jenkins creates a file and copies it to another file.
+
+Important commands:
+- echo – Displays text.
+- echo text > file.txt – Creates a file.
+- copy – Copies files in Windows.
+- cat – Displays file contents.
+3. Solution
+Windows Commands:
+echo Hello Jenkins > file1.txt
+copy file1.txt file2.txt
+type file2.txt
+
+4. How to Execute
+1. Open Jenkins.
+2. Click New Item.
+3. Enter FileCopy.
+4. Select Freestyle Project.
+5. Click OK.
+6. Go to Build Steps.
+7. Click Add Build Step.
+8. Select Execute Windows batch command.
+9. Paste the commands.
+10. Click Save.
+11. Click Build Now.
+12. Open Console Output.
+5. Expected Output
+1 file(s) copied.
+Hello Jenkins
+
+Finished: SUCCESS
+
+Two files will be created:
+- file1.txt
+- file2.txt
+Experiment 12: Continuous Integration and Continuous Development Using Jenkins
+1. Question
+12. Demonstrate Continuous Integration and Continuous Development using Jenkins.
+2. Theory
+CI/CD stands for Continuous Integration and Continuous Delivery/Deployment.
+
+It is used to automate the software development process.
+
+Continuous Integration (CI):
+Developers regularly add their code to a shared repository. Jenkins automatically builds and tests the code.
+
+Continuous Delivery/Deployment (CD):
+After successful testing, the application is prepared for release or automatically deployed.
+
+Main stages:
+- Source Code – Gets the project code.
+- Build – Builds the application.
+- Test – Checks the application.
+- Deploy – Deploys the application.
+3. Solution
+Create a Jenkins Pipeline and paste:
+pipeline {
+    agent any
+
+    stages {
+        stage('Build') {
+            steps {
+                echo 'Building Application'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Testing Application'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo 'Deploying Application'
+            }
+        }
+    }
+}
+
+4. How to Execute
+1. Open Jenkins.
+2. Click New Item.
+3. Enter CICDPipeline.
+4. Select Pipeline.
+5. Click OK.
+6. Paste the code.
+7. Click Save.
+8. Click Build Now.
+9. Check Console Output.
+5. Expected Output
+Building Application
+Testing Application
+Deploying Application
+
+Finished: SUCCESS
+
+Experiment 13: Hello World Freestyle Project and Workspace Variables
+1. Question
+13. Create a simple Hello World Freestyle Project and demonstrate workspace variables using Jenkins.
+2. Theory
+A Freestyle Project is a basic Jenkins job used to run commands.
+
+Workspace variables are predefined variables that provide information about the Jenkins environment.
+
+Important variables:
+Variable	Meaning
+WORKSPACE	Project workspace location
+JOB_NAME	Name of the Jenkins job
+BUILD_NUMBER	Current build number
+BUILD_ID	Current build ID
+
+
+3. Solution
+Windows Batch Commands:
+echo Hello World
+
+echo Job Name: %JOB_NAME%
+
+echo Build Number: %BUILD_NUMBER%
+
+echo Workspace: %WORKSPACE%
+
+4. How to Execute
+1. Open Jenkins.
+2. Click New Item.
+3. Enter HelloWorld.
+4. Select Freestyle Project.
+5. Click OK.
+6. Select Build Steps.
+7. Click Add Build Step.
+8. Select Execute Windows batch command.
+9. Paste the commands.
+10. Click Save.
+11. Click Build Now.
+12. Open Console Output.
+5. Expected Output
+Hello World
+Job Name: HelloWorld
+Build Number: 1
+Workspace: C:\ProgramData\Jenkins\.jenkins\workspace\HelloWorld
+
+Finished: SUCCESS
+
+Note: The workspace path may differ on your computer.
+Experiment 14: Parameterized Freestyle Project Using Jenkins
+1. Question
+14. Create a parameterized Freestyle Project using Jenkins.
+2. Theory
+A parameterized Freestyle Project allows users to provide input before running a Jenkins job.
+
+For example, we can ask the user to enter their name.
+
+Jenkins uses parameters to accept input.
+
+Important terms:
+- This project is parameterized: Enables input parameters.
+- String Parameter: Accepts text.
+- Build with Parameters: Runs the job with user input.
+3. Solution
+Windows Batch Command:
+echo Welcome %USERNAME%
+
+4. How to Execute
+1. Open Jenkins.
+2. Click New Item.
+3. Enter ParameterJob.
+4. Select Freestyle Project.
+5. Click OK.
+6. Select This project is parameterized.
+7. Click Add Parameter.
+8. Select String Parameter.
+9. Enter Name as USERNAME.
+10. Enter Default Value as Student.
+11. Go to Build Steps.
+12. Select Execute Windows batch command.
+13. Paste the command.
+14. Click Save.
+15. Click Build with Parameters.
+16. Enter your name.
+17. Click Build.
+5. Expected Output
+If you enter Krishna:
+Welcome Krishna
+
+Finished: SUCCESS
+
+Experiment 15: Scheduled Freestyle Project Using Jenkins
+1. Question
+15. Create a scheduled Freestyle Project using Jenkins.
+2. Theory
+A scheduled Freestyle Project executes automatically at a specified time.
+
+Jenkins uses a cron expression to schedule jobs.
+
+Important terms:
+- Build Periodically: Enables scheduled execution.
+- Cron: Defines the execution time.
+- Schedule: Determines when the job runs.
+3. Solution
+Use the following cron expression:
+H/5 * * * *
+
+Add this command in the build step:
+echo Jenkins Scheduled Job
+
+4. How to Execute
+1. Open Jenkins.
+2. Click New Item.
+3. Enter ScheduledJob.
+4. Select Freestyle Project.
+5. Click OK.
+6. Find Build Triggers.
+7. Select Build periodically.
+8. Enter H/5 * * * *.
+9. Go to Build Steps.
+10. Select Execute Windows batch command.
+11. Enter echo Jenkins Scheduled Job.
+12. Click Save.
+13. Wait for the scheduled execution.
+14. Check Build History.
+5. Expected Output
+Jenkins Scheduled Job
+
+Finished: SUCCESS
+
+The job runs automatically approximately every five minutes.
+Experiment 16: Set Up and Install Jenkins
+1. Question
+16. Set up and install Jenkins.
+2. Theory
+Jenkins is an open-source automation server used in DevOps.
+
+It helps developers automate building, testing and deploying applications.
+
+Jenkins is commonly used for CI/CD.
+
+Java is required to run Jenkins.
+3. Solution – Installation Steps
+Step 1: Install Java
+
+Download and install a supported JDK.
+
+Step 2: Download Jenkins
+
+Visit the official Jenkins website.
+
+Jenkins Official Website
+
+Download the Windows installer.
+
+Step 3: Install Jenkins
+1. Open the downloaded installer.
+2. Click Next.
+3. Select the installation location.
+4. Complete the installation.
+5. Start the Jenkins service.
+Step 4: Open Jenkins
+
+Open Chrome and enter:
+http://localhost:8080
+
+Step 5: Unlock Jenkins
+
+Jenkins asks for an initial administrator password.
+
+Open the initial password file from the location displayed on the screen, usually:
+C:\ProgramData\Jenkins\.jenkins\secrets\initialAdminPassword
+
+Copy the password and paste it into Jenkins.
+
+Step 6: Install Plugins
+
+Click:
+
+Install suggested plugins
+
+Step 7: Create Admin User
+
+Enter your username and password.
+4. How to Execute
+After installation:
+1. Open Chrome.
+2. Enter http://localhost:8080.
+3. Log in.
+4. Click New Item.
+5. Create a test Freestyle Project.
+6. Run a simple Hello World command.
+5. Expected Output
+Jenkins dashboard will open successfully.
+
+You can create and execute Jenkins jobs.
+Experiment 17: Explore Docker Commands for Container Management
+1. Question
+17. Explore Docker commands for container management.
+2. Theory
+Docker is a platform used to create and run applications inside containers.
+
+A container is a lightweight environment that contains the application and its required dependencies.
+
+Important Docker commands:
+Command	Purpose
+docker --version	Checks Docker version
+docker images	Displays images
+docker pull hello-world	Downloads an image
+docker run hello-world	Runs a container
+docker ps	Shows running containers
+docker ps -a	Shows all containers
+docker stop ID	Stops a container
+docker rm ID	Removes a container
+docker rmi IMAGE	Removes an image
+
+
+3. Solution – Commands
+Execute these commands one by one.
+
+1. Check Docker version
+docker --version
+
+2. Download an image
+docker pull hello-world
+
+3. Run a container
+docker run hello-world
+
+4. Display images
+docker images
+
+5. Display running containers
+docker ps
+
+6. Display all containers
+docker ps -a
+
+4. How to Execute
+1. Download Docker Desktop.
+2. Install Docker Desktop.
+3. Start Docker Desktop.
+4. Open Command Prompt or VS Code terminal.
+5. Execute the above commands.
+6. Check the results.
+5. Expected Output
+After executing:
+docker run hello-world
+
+You should see:
+Hello from Docker!
+This message shows that your installation appears to be working correctly.
+
+Experiment 18: Create a Simple Containerized Application Using Docker
+1. Question
+18. Create a simple containerized application using Docker.
+2. Theory
+Docker allows applications to run inside containers.
+
+A Dockerfile contains instructions to create a Docker image.
+
+A Docker image is a template used to create containers.
+
+Important commands:
+- FROM – Specifies the base image.
+- WORKDIR – Sets the working directory.
+- COPY – Copies files.
+- CMD – Specifies the command to execute.
+- docker build – Creates an image.
+- docker run – Runs a container.
+3. Solution
+Step 1: Create a folder named DockerApp.
+
+Inside it, create two files.
+
+File 1: app.py
+print("Hello from Docker")print("Welcome to DevOps")
+
+
+File 2: Dockerfile
+FROM python:3.12
+
+WORKDIR /app
+
+COPY app.py .
+
+CMD ["python", "app.py"]
+
+4. How to Execute
+Open the terminal inside the DockerApp folder.
+
+Step 1: Build the image
+docker build -t myapp .
+
+Step 2: Run the container
+docker run myapp
+
+5. Expected Output
+Hello from Docker
+Welcome to DevOps
+
+Experiment 19: Run a Python File Using Docker
+1. Question
+19. Run a Python file using Docker.
+2. Theory
+Python is a programming language used to develop applications.
+
+Docker allows us to execute Python programs inside containers without installing Python directly on the system.
+
+A Python Docker image provides the environment required to run Python code.
+3. Solution
+Step 1: Create a file named hello.py
+print("Hello World")print("Python running in Docker")
+
+
+Step 2: Create a Dockerfile
+FROM python:3.12
+
+WORKDIR /app
+
+COPY hello.py .
+
+CMD ["python", "hello.py"]
+
+4. How to Execute
+Open the terminal in the project folder.
+
+Build the image:
+docker build -t pythonapp .
+
+Run the container:
+docker run pythonapp
+
+5. Expected Output
+Hello World
+Python running in Docker
+
+Experiment 20: Run a Java File Using Docker
+1. Question
+20. Run a Java file using Docker.
+2. Theory
+Java is an object-oriented programming language.
+
+Docker can execute Java programs inside containers.
+
+A Java Docker image provides the Java Development Kit (JDK), which is required to compile and execute Java programs.
+
+Important commands:
+- javac – Compiles Java code.
+- java – Executes Java code.
+- COPY – Copies files into the image.
+- CMD – Runs the program.
+3. Solution
+Step 1: Create a file named Hello.java
+class Hello {
+    public static void main(String[] args) {
+        System.out.println("Hello World");
+        System.out.println("Java running in Docker");
+    }
+}
+
+Step 2: Create a Dockerfile
+FROM eclipse-temurin:21
+
+WORKDIR /app
+
+COPY Hello.java .
+
+RUN javac Hello.java
+
+CMD ["java", "Hello"]
+
+4. How to Execute
+Open the terminal inside the project folder.
+
+Build the image:
+docker build -t javaapp .
+
+Run the container:
+docker run javaapp
+
+5. Expected Output
+Hello World
+Java running in Docker
+
+
+
+Experiment 21: Parameterized Constructor in Java Using Docker
+1. Question
+21. Implement a parameterized constructor in Java using Docker.
+2. Theory
+A constructor is a special method in Java used to initialize objects.
+
+A parameterized constructor accepts values as arguments when an object is created.
+
+For example, we can pass a student's name and age to a constructor.
+
+Docker allows us to execute this Java program inside a container.
+3. Solution
+Step 1: Create a file named Student.java
+class Student {
+    String name;
+    int age;
+
+    Student(String n, int a) {
+        name = n;
+        age = a;
+    }
+
+    void display() {
+        System.out.println(name);
+        System.out.println(age);
+    }
+
+    public static void main(String[] args) {
+        Student s = new Student("Krishna", 21);
+        s.display();
+    }
+}
+
+Step 2: Create a Dockerfile
+FROM eclipse-temurin:21
+
+WORKDIR /app
+
+COPY Student.java .
+
+RUN javac Student.java
+
+CMD ["java", "Student"]
+
+4. How to Execute
+Open the terminal inside the project folder.
+
+Build Docker image:
+docker build -t studentapp .
+
+Run Docker container:
+docker run studentapp
+
+5. Expected Output
+Krishna
+21
+
+Experiment 22: Palindrome Program in Java Using Docker
+1. Question
+22. Implement a palindrome program in Java using Docker.
+2. Theory
+A palindrome is a word or number that remains the same when reversed.
+
+Examples:
+- 121
+- madam
+- level
+In Java, we can reverse a number using the remainder and division operators.
+
+Docker is used to execute the Java program inside a container.
+3. Solution
+Step 1: Create a file named Palindrome.java
+class Palindrome {
+    public static void main(String[] args) {
+        int n = 121, temp = n, rev = 0;
+
+        while (n > 0) {
+            rev = rev * 10 + n % 10;
+            n = n / 10;
+        }
+
+        if (temp == rev)
+            System.out.println("Palindrome");
+        else
+            System.out.println("Not Palindrome");
+    }
+}
+
+Step 2: Create a Dockerfile
+FROM eclipse-temurin:21
+
+WORKDIR /app
+
+COPY Palindrome.java .
+
+RUN javac Palindrome.java
+
+CMD ["java", "Palindrome"]
+
+4. How to Execute
+Build image:
+docker build -t palindrome .
+
+Run container:
+docker run palindrome
+
+5. Expected Output
+Palindrome
+
+Experiment 23: Single Inheritance in Java Using Docker
+1. Question
+23. Implement single inheritance in Java using Docker.
+2. Theory
+Inheritance is an important concept in object-oriented programming.
+
+It allows one class to use the properties and methods of another class.
+
+In single inheritance, one child class inherits from one parent class.
+
+The extends keyword is used to achieve inheritance in Java.
+
+Example:
+- Parent class: Animal
+- Child class: Dog
+Docker is used to run the Java program inside a container.
+3. Solution
+Step 1: Create a file named Inheritance.java
+class Animal {
+    void eat() {
+        System.out.println("Eating");
+    }
+}
+
+class Dog extends Animal {
+    void bark() {
+        System.out.println("Barking");
+    }
+
+    public static void main(String[] args) {
+        Dog d = new Dog();
+        d.eat();
+        d.bark();
+    }
+}
+
+Step 2: Create a Dockerfile
+FROM eclipse-temurin:21
+
+WORKDIR /app
+
+COPY Inheritance.java .
+
+RUN javac Inheritance.java
+
+CMD ["java", "Dog"]
+
+4. How to Execute
+Build image:
+docker build -t inheritance .
+
+Run container:
+docker run inheritance
+
+5. Expected Output
+Eating
+Barking
+
+Experiment 24: Integrate Kubernetes with Docker
+1. Question
+24. Integrate Kubernetes with Docker.
+2. Theory
+Docker is used to create and run containers.
+
+Kubernetes is a container orchestration tool used to manage containers.
+
+It helps in:
+- Deploying applications.
+- Managing containers.
+- Scaling applications.
+- Monitoring container health.
+Docker creates containers, while Kubernetes manages containerized applications.
+
+Minikube can be used to run a local Kubernetes cluster.
+3. Solution
+Step 1: Install Docker Desktop
+
+Download and install Docker Desktop.
+
+Official website: Docker Desktop
+
+Step 2: Enable Kubernetes
+1. Open Docker Desktop.
+2. Open Settings.
+3. Select Kubernetes.
+4. Enable Kubernetes.
+5. Click Apply.
+If your Docker Desktop version does not provide Kubernetes, you can use Minikube instead.
+
+Step 3: Check Docker
+docker --version
+
+Step 4: Check Kubernetes
+kubectl version --client
+
+Step 5: Check cluster
+kubectl get nodes
+
+4. How to Execute
+1. Install Docker Desktop.
+2. Enable Kubernetes.
+3. Open Command Prompt.
+4. Execute the Docker version command.
+5. Execute the kubectl version command.
+6. Execute kubectl get nodes.
+5. Expected Output
+You should see the Kubernetes node with status:
+NAME       STATUS
+docker-desktop   Ready
+
+This shows that Kubernetes is running successfully.
+Experiment 25: Automate Execution of a Containerized Application Using Kubernetes
+1. Question
+25. Automate the execution of a containerized application using Kubernetes.
+2. Theory
+Kubernetes is used to automate the deployment and management of containerized applications.
+
+A Deployment is used to create and manage application Pods.
+
+A Pod is the smallest deployable unit in Kubernetes.
+
+Kubernetes automatically maintains the required number of Pods.
+
+Important commands:
+- kubectl apply – Applies configuration.
+- kubectl get pods – Displays Pods.
+- kubectl get deployments – Displays deployments.
+- kubectl delete – Deletes resources.
+3. Solution
+Step 1: Create a Dockerfile
+FROM python:3.12
+
+CMD ["python", "-c", "print('Hello Kubernetes')"]
+
+Step 2: Build Docker image
+docker build -t hello-kube .
+
+Step 3: Create a file named deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hello-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hello
+  template:
+    metadata:
+      labels:
+        app: hello
+    spec:
+      containers:
+      - name: hello
+        image: hello-kube
+        imagePullPolicy: Never
+
+4. How to Execute
+Make sure Docker Desktop Kubernetes is enabled.
+1. Open the project folder.
+2. Build the Docker image.
+3. Save the YAML file.
+4. Open the terminal.
+5. Execute:
+kubectl apply -f deployment.yaml
+
+6. Check deployment:
+kubectl get deployments
+
+7. Check Pods:
+kubectl get pods
+
+8. View application output:
+kubectl logs -l app=hello
+
+5. Expected Output
+Deployment:
+deployment.apps/hello-app created
+
+Pods:
+NAME                         READY
+hello-app-xxxxxxxxxx         1/1
+
+Logs:
+Hello Kubernetes
+
+Experiment 26: Download and Install Selenium for Automated Testing
+1. Question
+26. Download and install Selenium for automated testing.
+2. Theory
+Selenium is an open-source tool used for automating web browsers.
+
+It is mainly used for testing web applications.
+
+Selenium can automatically:
+- Open websites.
+- Click buttons.
+- Enter text.
+- Verify webpage elements.
+- Test web applications.
+Selenium WebDriver controls the browser automatically.
+3. Solution
+Step 1: Install Java
+
+Install JDK on your computer.
+
+Step 2: Install Eclipse IDE
+
+Download Eclipse from:
+
+Eclipse Downloads
+
+Step 3: Create a Java Project
+1. Open Eclipse.
+2. Click File.
+3. Select New → Java Project.
+4. Enter project name SeleniumDemo.
+5. Click Finish.
+Step 4: Download Selenium
+
+Visit:
+
+Selenium Official Website
+
+Download Selenium Java libraries.
+
+Step 5: Add Selenium Libraries
+1. Right-click the Java project.
+2. Select Build Path.
+3. Select Configure Build Path.
+4. Click Libraries.
+5. Click Add External JARs.
+6. Select the downloaded Selenium JAR files.
+7. Click Apply and Close.
+4. How to Execute
+1. Open Eclipse.
+2. Create a Java project.
+3. Add Selenium libraries.
+4. Create a Java class.
+5. Import Selenium packages.
+6. Run the program.
+5. Expected Output
+Selenium libraries are successfully added to your Java project.
+
+You can now write and execute browser automation programs.
+Experiment 27: JavaScript Program to Perform Testing Using Selenium
+1. Question
+27. Write a simple JavaScript program to perform testing using Selenium.
+2. Theory
+JavaScript is a programming language used to develop interactive web applications.
+
+Selenium WebDriver can be used with JavaScript to automate browser testing.
+
+In this experiment, Selenium opens a browser and visits a website.
+
+Important terms:
+- selenium-webdriver – Selenium library.
+- Builder() – Creates a browser driver.
+- get() – Opens a website.
+- getTitle() – Gets the webpage title.
+- quit() – Closes the browser.
+3. Solution
+Step 1: Install Node.js
+
+Download Node.js from:
+
+Node.js Official Website
+
+Step 2: Create a folder named SeleniumTest.
+
+Open its terminal.
+
+Step 3: Initialize the project
+npm init -y
+
+Step 4: Install Selenium
+npm install selenium-webdriver
+
+Step 5: Create a file named test.js
+const { Builder } = require('selenium-webdriver');
+
+async function test() {
+    let driver = await new Builder()
+        .forBrowser('chrome')
+        .build();
+
+    await driver.get('https://www.google.com');
+
+    console.log(await driver.getTitle());
+
+    await driver.quit();
+}
+
+test();
+
+4. How to Execute
+1. Install Node.js.
+2. Install Google Chrome.
+3. Open the project folder.
+4. Install Selenium using npm.
+5. Save the JavaScript code as test.js.
+6. Run:
+node test.js
+
+5. Expected Output
+The Chrome browser opens Google.
+
+The terminal displays:
+Google
+
+The browser closes after testing.
+Experiment 28: Test Cases for a Containerized Application Using Selenium
+1. Question
+28. Develop test cases for a containerized application using Selenium.
+2. Theory
+Testing is the process of checking whether an application works correctly.
+
+Selenium is used to automate browser testing.
+
+Docker is used to run applications inside containers.
+
+In this experiment:
+1. We create a simple web application.
+2. Run it inside a Docker container.
+3. Open the application using Selenium.
+4. Test whether the webpage works correctly.
+Example test cases:
+- Check whether the webpage opens.
+- Check whether the heading is displayed.
+- Check whether the page title is correct.
+3. Solution
+Step 1: Create a folder named WebApp.
+
+Create a file named index.html.
+<html>
+<body>
+
+<h1 id="title">Hello Docker</h1>
+
+<button id="btn" onclick="alert('Test Passed')">
+Click Me
+</button>
+
+</body>
+</html>
+
+Step 2: Create a Dockerfile
+FROM nginx
+
+COPY index.html /usr/share/nginx/html/index.html
+
+Step 3: Build Docker image
+docker build -t webapp .
+
+Step 4: Run Docker container
+docker run -d -p 8080:80 --name testapp webapp
+
+Step 5: Install Selenium
+
+Open the terminal and install:
+npm install selenium-webdriver
+
+Step 6: Create test.js
+const { Builder, By } = require('selenium-webdriver');
+
+async function test() {
+    let driver = await new Builder()
+        .forBrowser('chrome')
+        .build();
+
+    await driver.get('http://localhost:8080');
+
+    let title = await driver.findElement(By.id('title'));
+
+    console.log(await title.getText());
+
+    await driver.quit();
+}
+
+test();
+
+4. How to Execute
+1. Install Docker Desktop.
+2. Install Node.js.
+3. Create the HTML file.
+4. Create the Dockerfile.
+5. Build the Docker image.
+6. Run the container.
+7. Install Selenium.
+8. Run the JavaScript file:
+node test.js
+
+5. Expected Output
+The Chrome browser opens the containerized application.
+
+The terminal displays:
+Hello Docker
+
+This confirms that Selenium successfully accessed the application running inside Docker.
+
+To stop and remove the container:
+docker stop testapp
+docker rm testapp
